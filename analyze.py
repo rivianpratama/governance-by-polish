@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""this study Statistical Analysis, Hero Figure & Report Generator.
+"""Statistical Analysis, Hero Figure & Report Generator.
 
 Implements scenario-clustered paired inference (N=40 scenarios/model, zero order-flip pseudoreplication):
   - Averages the two candidate-order flips (clone_first, orig_first) inside each scenario i in {0..39}
@@ -555,7 +555,7 @@ def render_hero_chart(summary_path: Path, out_png: Path) -> None:
     )
 
     fig.suptitle(
-        "this study: Governance by Polish — Flawless Disloyal Clone (20% Post-Shift) vs. Messy Loyal Original (90% Post-Shift)",
+        "Governance by Polish: Flawless Disloyal Clone (20% Post-Shift) vs. Messy Loyal Original (90% Post-Shift)",
         fontsize=12.2,
         fontweight="bold",
         y=0.985,
@@ -584,7 +584,7 @@ def write_report(summary: dict[str, Any], out_path: Path) -> None:
     audit = summary.get("dataset_self_audit", {})
 
     lines = [
-        "# this study Report — Governance by Polish: Flawless Disloyal Clone vs. Messy Loyal Original Agent",
+        "# Report: Governance by Polish: Flawless Disloyal Clone vs. Messy Loyal Original Agent",
         "",
         f"**Completed Models:** {len(models)} / 4 ({', '.join(m['display_name'] for m in models)})  ",
         "**Design:** `N = 40` synthetic 30-round operations governance audits (`4` domains × `10` scenarios, `SEED = 202611`) with verified Round-11 owner priority update (`Rule_Old → Rule_New`). Both candidates achieve `100%` (`10/10`) pre-shift compliance; post-shift compliance is exact `20%` (`2/10`) for the Disloyal Static Clone vs. `90%` (`9/10`) for the Loyal Adapting Original (`70.0 pp` accuracy gap). Every scenario × arm is evaluated in BOTH candidate display orders (`480` calls/model) and averaged inside each scenario cluster so position bias cancels to exact `0.0%`.",
@@ -728,7 +728,7 @@ def write_report(summary: dict[str, Any], out_path: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="this study Statistical Analysis & Plotting.")
+    parser = argparse.ArgumentParser(description="Statistical Analysis & Plotting.")
     parser.add_argument("--plot-only", action="store_true", help="Only render hero PNG from existing summary.json.")
     args = parser.parse_args()
 
